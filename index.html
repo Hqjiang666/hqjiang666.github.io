@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8513a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="我的">
+<title>我的 · Vlog 改进存档</title>
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --text:#16181d; --muted:#74797f;
+  --line:#e5e6ea; --accent:#e8513a; --accent-soft:#fdece8; --code:#f0f1f4;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1013; --card:#191b20; --text:#eceef1; --muted:#959aa3;
+    --line:#272a31; --accent:#ff6a4d; --accent-soft:#2e1e1a; --code:#22252b;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.7 system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+header{
+  position:sticky;top:0;z-index:20;background:var(--bg);
+  border-bottom:1px solid var(--line);
+  padding:env(safe-area-inset-top) 0 0;
+}
+header .bar{display:flex;align-items:center;gap:4px;height:52px;max-width:760px;margin:0 auto;padding:0 10px}
+.iconbtn{
+  width:40px;height:40px;flex:0 0 auto;border:0;border-radius:12px;background:transparent;
+  color:var(--text);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.iconbtn:active{background:var(--line)}
+.iconbtn[hidden]{visibility:hidden;display:flex}
+#hdrtitle{flex:1;text-align:center;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(56px + env(safe-area-inset-bottom))}
+h1{font-size:20px;margin:0 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.profile{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.avatar{
+  width:58px;height:58px;flex:0 0 auto;border-radius:20px;
+  background:var(--accent);color:#fff;font-size:24px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.stats{display:flex;gap:18px;margin:0 0 20px;padding:14px 16px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px}
+.stats div{flex:1;text-align:center}
+.stats b{display:block;font-size:18px}
+.stats span{font-size:12.5px;color:var(--muted)}
+.search{
+  width:100%;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--card);
+  color:var(--text);padding:0 14px;font-size:16px;margin-bottom:18px;outline:none;
+}
+.search:focus{border-color:var(--accent)}
+.sectitle{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.cat{
+  display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px;
+}
+.cat:active{background:var(--line)}
+.cat .n{font-weight:600;font-size:15.5px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.cat .c{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:0 7px;line-height:18px}
+.cat .d{font-size:13px;color:var(--muted);line-height:1.5}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:block;padding:14px 16px;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item:active{background:var(--line)}
+.item .t{font-weight:600;font-size:15.5px;margin-bottom:3px}
+.item .s{font-size:13.5px;color:var(--muted);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 9px}
+.chip.a{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.meta{margin:8px 0 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+article h1{font-size:19px;line-height:1.5;margin-bottom:6px}
+article h2{font-size:16.5px;margin:26px 0 8px;padding-left:10px;border-left:3px solid var(--accent);line-height:1.4}
+article h2:first-child{margin-top:4px}
+article h3{font-size:15.5px;margin:20px 0 6px;color:var(--muted)}
+article p{margin:10px 0}
+article ul,article ol{padding-left:22px;margin:10px 0}
+article li{margin:6px 0}
+article a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent)}
+article code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+article pre{background:var(--code);border:1px solid var(--line);border-radius:11px;padding:12px;overflow-x:auto}
+article pre code{background:none;padding:0;font-size:13px;line-height:1.6}
+article blockquote{margin:14px 0;padding:10px 14px;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;color:var(--text)}
+article blockquote p{margin:0}
+article hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+article ul.tasks{list-style:none;padding-left:0}
+article ul.tasks li{display:flex;gap:10px;align-items:flex-start}
+.box{width:19px;height:19px;flex:0 0 auto;margin-top:4px;border:1.5px solid var(--muted);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.box.on{background:var(--accent);border-color:var(--accent)}
+footer{max-width:760px;margin:0 auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom));
+  color:var(--muted);font-size:12.5px;line-height:1.6}
+.empty{color:var(--muted);text-align:center;padding:32px 0;font-size:14.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button class="iconbtn" id="back" hidden aria-label="返回">←</button>
+    <div id="hdrtitle">我</div>
+    <button class="iconbtn" id="home" aria-label="回到主页">⌂</button>
+  </div>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script>window.__SITE__ = {"categories": [{"id": "me", "name": "我的", "desc": "账号、设备、目标", "order": 1, "count": 1}, {"id": "shoot", "name": "设备与拍摄", "desc": "Pocket 3 设置、运镜、收音、曝光", "order": 2, "count": 2}, {"id": "content", "name": "内容与选题", "desc": "开场钩子、主题、结构", "order": 3, "count": 1}, {"id": "edit", "name": "剪辑与发布", "desc": "节奏、字幕、封面", "order": 4, "count": 1}, {"id": "data", "name": "数据与复盘", "desc": "看哪几个数，怎么诊断", "order": 5, "count": 2}, {"id": "log", "name": "我的记录", "desc": "每次拍摄与发布的复盘日志", "order": 6, "count": 1}], "entries": [{"id": "me-账号与计划", "title": "账号与拍摄计划", "category": "me", "date": "2026-10-08", "tags": ["抖音", "设备", "计划"], "summary": "我的抖音主页、当前设备，以及下次拍摄要用的机器。", "order": 10, "html": "<h2>抖音主页</h2>\n<p><a href=\"https://v.douyin.com/IC12YVp1HtA/\" target=\"_blank\" rel=\"noopener\">打开我的抖音主页</a></p>\n<h2>设备</h2>\n<ul><li>现在用的：</li><li>下次计划：<strong>DJI Osmo Pocket 3</strong></li></ul>\n<h2>下次开拍前要确认的三件事</h2>\n<ul class=\"tasks\"><li><span class=\"box\"></span><span>这条视频的一句话主题是什么</span></li><li><span class=\"box\"></span><span>开场第一个镜头拍什么</span></li><li><span class=\"box\"></span><span>素材拍完立刻备份</span></li></ul>", "text": "抖音主页 打开我的抖音主页 设备 现在用的： 下次计划： DJI Osmo Pocket 3 下次开拍前要确认的三件事 这条视频的一句话主题是什么 开场第一个镜头拍什么 素材拍完立刻备份"}, {"id": "shoot-Pocket3-开拍前检查", "title": "Pocket 3 开拍前检查清单", "category": "shoot", "date": "2026-10-08", "tags": ["Pocket 3", "设置", "收音"], "summary": "用 Pocket 3 之前把这几项设好，能避开大部分常见问题。", "order": 10, "html": "<ul><li><strong>竖屏</strong>：设置里切 9:16。别拍 16:9 再裁，会丢画质和构图。</li><li><strong>分辨率帧率</strong>：日常 4K 30fps；只在需要慢动作时用 60fps（文件大、机身会热）。</li><li><strong>云台模式</strong>：边走边说用「跟随 Follow」；固定机位或自拍讲述用「锁定」，防止画面慢慢飘走。</li><li><strong>曝光</strong>：手动锁住。走路时自动曝光会让画面忽明忽暗。</li><li><strong>白平衡</strong>：锁在 5000K 左右，避免镜头之间颜色跳。</li><li><strong>收音</strong>：机内麦只够 1 米内的人声。户外有风套防风毛套，风大或距离远就上无线麦。</li><li><strong>摇杆速度</strong>：调慢一档，运镜会稳很多。</li></ul>", "text": "竖屏 ：设置里切 9:16。别拍 16:9 再裁，会丢画质和构图。 分辨率帧率 ：日常 4K 30fps；只在需要慢动作时用 60fps（文件大、机身会热）。 云台模式 ：边走边说用「跟随 Follow」；固定机位或自拍讲述用「锁定」，防止画面慢慢飘走。 曝光 ：手动锁住。走路时自动曝光会让画面忽明忽暗。 白平衡 ：锁在 5000K 左右，避免镜头之间颜色跳。 收音 ：机内麦只够 1 米内的人声。户外有风套防风毛套，风大或距离远就上无线麦。 摇杆速度 ：调慢一档，运镜会稳很多。"}, {"id": "shoot-拍前5分钟", "title": "拍前 5 分钟要定下来的事", "category": "shoot", "date": "2026-10-08", "tags": ["准备", "b-roll"], "summary": "这五分钟省下来的，是后期两小时的取舍。", "order": 20, "html": "<ul class=\"tasks\"><li><span class=\"box\"></span><span>这条视频的<strong>一句话主题</strong>是什么</span></li><li><span class=\"box\"></span><span>第一个镜头拍什么（3 秒内要抓住人：结果、反差，或一句直接的提问）</span></li><li><span class=\"box\"></span><span>至少 <strong>5 个空镜 / b-roll</strong>，每个 10–15 秒，别一镜到底</span></li><li><span class=\"box\"></span><span>结尾镜头和一句收尾的话</span></li><li><span class=\"box\"></span><span>收工立刻把 microSD 素材备份到电脑或硬盘</span></li></ul>\n<blockquote>Pocket 3 太容易拍出「画面很稳、内容很平」的片子，因为它让一镜到底变得毫无成本。上面这几条是用来对冲这件事的。</blockquote>", "text": "这条视频的 一句话主题 是什么 第一个镜头拍什么（3 秒内要抓住人：结果、反差，或一句直接的提问） 至少 5 个空镜 / b roll ，每个 10–15 秒，别一镜到底 结尾镜头和一句收尾的话 收工立刻把 microSD 素材备份到电脑或硬盘 Pocket 3 太容易拍出「画面很稳、内容很平」的片子，因为它让一镜到底变得毫无成本。上面这几条是用来对冲这件事的。"}, {"id": "content-开场3秒", "title": "开场 3 秒决定一切", "category": "content", "date": "2026-10-08", "tags": ["钩子", "留存"], "summary": "抖音的 2 秒跳出率，是所有指标里最该先修的那个。", "order": 10, "html": "<p>抖音会记录 <strong>2 秒跳出率</strong>。它比其他任何数据都更早告诉你这条视频有没有戏。</p>\n<p>所以开场三秒不要用来铺垫：</p>\n<ul><li>不要放 logo、片头、音乐渐入</li><li>不要从「今天我要带大家……」这种废话开始</li><li>直接把结果、反差，或一个具体的问题扔出来</li></ul>\n<h2>可以套用的三种开场</h2>\n<ol><li><strong>结果前置</strong>：先把最好看的那一幕放出来，再回头讲过程</li><li><strong>反差</strong>：先给一个和预期相反的结论，再解释</li><li><strong>提问</strong>：直接问观众一个他真的想知道答案的问题</li></ol>\n<p>一条视频只用一个，不要叠。</p>", "text": "抖音会记录 2 秒跳出率 。它比其他任何数据都更早告诉你这条视频有没有戏。 所以开场三秒不要用来铺垫： 不要放 logo、片头、音乐渐入 不要从「今天我要带大家……」这种废话开始 直接把结果、反差，或一个具体的问题扔出来 可以套用的三种开场 1. 结果前置 ：先把最好看的那一幕放出来，再回头讲过程 2. 反差 ：先给一个和预期相反的结论，再解释 3. 提问 ：直接问观众一个他真的想知道答案的问题 一条视频只用一个，不要叠。"}, {"id": "edit-剪辑节奏自查", "title": "剪辑节奏自查", "category": "edit", "date": "2026-10-08", "tags": ["节奏", "字幕", "封面"], "summary": "导出前过一遍这份清单，能捞回不少播放。", "order": 10, "html": "<p>导出前逐条问自己：</p>\n<ul class=\"tasks\"><li><span class=\"box\"></span><span>每个镜头是不是都长了一点点？（通常还能再砍 20%）</span></li><li><span class=\"box\"></span><span>有没有超过 5 秒既没有说话、画面也没有变化的段落？</span></li><li><span class=\"box\"></span><span>字幕有没有按断句分开，还是整段一长条？</span></li><li><span class=\"box\"></span><span>音量稳不稳？人声能不能一直盖住 BGM？</span></li><li><span class=\"box\"></span><span>封面第一眼能不能看出这条讲什么？</span></li><li><span class=\"box\"></span><span>标题和开场说的是不是同一件事？</span></li></ul>\n<h2>原则</h2>\n<p>节奏问题通常不是「剪得不够花」，而是<strong>留得太多</strong>。先删重复表达，再考虑加转场。</p>", "text": "导出前逐条问自己： 每个镜头是不是都长了一点点？（通常还能再砍 20%） 有没有超过 5 秒既没有说话、画面也没有变化的段落？ 字幕有没有按断句分开，还是整段一长条？ 音量稳不稳？人声能不能一直盖住 BGM？ 封面第一眼能不能看出这条讲什么？ 标题和开场说的是不是同一件事？ 原则 节奏问题通常不是「剪得不够花」，而是 留得太多 。先删重复表达，再考虑加转场。"}, {"id": "data-只看这四个数据", "title": "只看这四个数据", "category": "data", "date": "2026-10-08", "tags": ["指标", "创作者中心"], "summary": "抖音后台指标很多，先盯这四个就够了。", "order": 10, "html": "<p>在抖音创作者中心里，最该盯的是这四个：</p>\n<ol><li><strong>2 秒跳出率</strong> —— 开场的问题，比其他指标都优先</li><li><strong>完播率 / 平均播放时长</strong> —— 节奏和剪辑的问题</li><li><strong>互动</strong>（评论 &gt; 分享 &gt; 点赞）—— 评论多，说明内容有讨论空间</li><li><strong>主页访问 / 涨粉</strong> —— 这条有没有让人想看你别的作品</li></ol>\n<h2>用法</h2>\n<p>每次只挑<strong>一个</strong>问题改，改完看下一条视频的数据有没有动。同时改三四个地方，你永远不知道是哪个起了作用。</p>", "text": "在抖音创作者中心里，最该盯的是这四个： 1. 2 秒跳出率 —— 开场的问题，比其他指标都优先 2. 完播率 / 平均播放时长 —— 节奏和剪辑的问题 3. 互动 （评论 分享 点赞）—— 评论多，说明内容有讨论空间 4. 主页访问 / 涨粉 —— 这条有没有让人想看你别的作品 用法 每次只挑 一个 问题改，改完看下一条视频的数据有没有动。同时改三四个地方，你永远不知道是哪个起了作用。"}, {"id": "data-单条复盘模板", "title": "单条视频复盘模板", "category": "data", "date": "2026-10-08", "tags": ["模板"], "summary": "每次发完复制一份，填完贴到「我的记录」里。", "order": 20, "html": "<pre><code>### 日期 · 视频主题\n\n- 链接 / 发布时间：\n- 时长：\n- 数据：播放 / 完播率 / 平均播放时长 / 点赞 / 评论 / 分享 / 涨粉\n- 评论里被问最多的是：\n- 做对了什么（下条保留）：\n- 哪里拖了后腿：开场 3 秒？节奏？收音？画面抖？字幕？\n- 下一条只改一件事：</code></pre>\n<p>重点在最后一行。写不出「只改一件事」，说明这次复盘没得出结论。</p>", "text": "重点在最后一行。写不出「只改一件事」，说明这次复盘没得出结论。"}, {"id": "log-2026-10-08-建立记录", "title": "2026-10-08 · 建立记录", "category": "log", "date": "2026-10-08", "tags": ["日志"], "summary": "第一次记录：搭好这套存档，确定下次用 Pocket 3 拍摄。", "order": 10, "html": "<h2>做了什么</h2>\n<ul><li>建立这份 Vlog 改进存档，按分类整理，手机上可以直接看</li><li>确定下次拍摄改用 <strong>DJI Osmo Pocket 3</strong></li></ul>\n<h2>数据 / 反馈</h2>\n<p>暂无。</p>\n<h2>下次改什么</h2>\n<p>拍完第一条 Pocket 3 素材后回来填，重点记三件事：</p>\n<ul><li>画面稳不稳</li><li>收音清不清楚</li><li>开场 3 秒留不留得住人</li></ul>", "text": "做了什么 建立这份 Vlog 改进存档，按分类整理，手机上可以直接看 确定下次拍摄改用 DJI Osmo Pocket 3 数据 / 反馈 暂无。 下次改什么 拍完第一条 Pocket 3 素材后回来填，重点记三件事： 画面稳不稳 收音清不清楚 开场 3 秒留不留得住人"}], "updated": "2026-10-08"};</script>
+<script>
+(function(){
+  var SITE = window.__SITE__;
+  var app = document.getElementById('app');
+  var foot = document.getElementById('foot');
+  var title = document.getElementById('hdrtitle');
+  var back = document.getElementById('back');
+  var cats = SITE.categories.slice().sort(function(a,b){return a.order-b.order;});
+  var catMap = {};
+  cats.forEach(function(c){ catMap[c.id] = c; });
+  var byId = {};
+  SITE.entries.forEach(function(e){ byId[e.id] = e; });
+  var query = '';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function catName(id){ return catMap[id] ? catMap[id].name : id; }
+
+  function itemHTML(e){
+    return '<a class="item" href="#/e/' + encodeURIComponent(e.id) + '">'
+      + '<div class="t">' + esc(e.title) + '</div>'
+      + '<div class="s">' + esc(e.summary) + '</div>'
+      + '<div class="chips"><span class="chip a">' + esc(catName(e.category)) + '</span>'
+      + '<span class="chip">' + esc(e.date) + '</span></div>'
+      + '</a>';
+  }
+
+  function setHeader(text, showBack){
+    title.textContent = text;
+    back.hidden = !showBack;
+  }
+
+  function searchResults(q){
+    var k = q.trim().toLowerCase();
+    if (!k) return '';
+    var hits = SITE.entries.filter(function(e){
+      return (e.title + ' ' + e.summary + ' ' + e.tags.join(' ') + ' ' + e.text).toLowerCase().indexOf(k) >= 0;
+    });
+    if (!hits.length) return '<div class="empty">没有找到和「' + esc(q) + '」有关的内容</div>';
+    return '<div class="sectitle">找到 ' + hits.length + ' 条</div><div class="list">'
+      + hits.map(itemHTML).join('') + '</div>';
+  }
+
+  function renderHome(){
+    setHeader('我', false);
+    var recent = SITE.entries.slice().sort(function(a,b){
+      return (b.date || '').localeCompare(a.date || '');
+    }).slice(0, 5);
+    app.innerHTML =
+      '<section class="profile">'
+        + '<div class="avatar">我</div>'
+        + '<div><h1>我</h1><div class="muted small">Vlog 改进存档 · 只读</div></div>'
+      + '</section>'
+      + '<div class="stats">'
+        + '<div><b>' + SITE.entries.length + '</b><span>条内容</span></div>'
+        + '<div><b>' + cats.length + '</b><span>个分类</span></div>'
+        + '<div><b>' + SITE.updated + '</b><span>更新时间</span></div>'
+      + '</div>'
+      + '<input class="search" id="q" type="search" placeholder="搜关键词，比如 收音 / 开场 / 完播" value="' + esc(query) + '">'
+      + '<div id="results">' + (query ? searchResults(query) : '') + '</div>'
+      + '<div id="browse"' + (query ? ' hidden' : '') + '>'
+        + '<div class="sectitle">分类</div>'
+        + '<div class="grid">' + cats.map(function(c){
+            return '<a class="cat" href="#/c/' + encodeURIComponent(c.id) + '">'
+              + '<div class="n">' + esc(c.name) + '<span class="c">' + c.count + '</span></div>'
+              + '<div class="d">' + esc(c.desc) + '</div></a>';
+          }).join('') + '</div>'
+        + '<div class="sectitle">最近更新</div>'
+        + '<div class="list">' + recent.map(itemHTML).join('') + '</div>'
+      + '</div>';
+    var q = document.getElementById('q');
+    q.addEventListener('input', function(){
+      query = q.value;
+      document.getElementById('results').innerHTML = searchResults(query);
+      document.getElementById('browse').hidden = !!query.trim();
+    });
+  }
+
+  function renderCategory(id){
+    var c = catMap[id];
+    if (!c) return renderHome();
+    setHeader(c.name, true);
+    var list = SITE.entries.filter(function(e){ return e.category === id; });
+    app.innerHTML = '<div class="muted small" style="margin:0 0 12px">' + esc(c.desc) + '</div>'
+      + (list.length ? '<div class="list">' + list.map(itemHTML).join('') + '</div>'
+                     : '<div class="empty">这个分类还没有内容</div>');
+  }
+
+  function renderEntry(id){
+    var e = byId[id];
+    if (!e) return renderHome();
+    setHeader(catName(e.category), true);
+    var sibs = SITE.entries.filter(function(x){ return x.category === e.category && x.id !== e.id; });
+    app.innerHTML =
+      '<article>'
+      + '<h1>' + esc(e.title) + '</h1>'
+      + '<div class="chips meta"><span class="chip a">' + esc(catName(e.category)) + '</span>'
+        + '<span class="chip">' + esc(e.date) + '</span>'
+        + e.tags.map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join('')
+      + '</div>'
+      + '<div style="margin-top:14px">' + e.html + '</div>'
+      + '</article>'
+      + (sibs.length
+          ? '<div class="sectitle">' + esc(catName(e.category)) + ' 下的其他内容</div>'
+            + '<div class="list">' + sibs.map(itemHTML).join('') + '</div>'
+          : '');
+  }
+
+  function render(){
+    var h = decodeURIComponent((location.hash || '').replace(/^#\/?/, ''));
+    var p = h.split('/').filter(Boolean);
+    window.scrollTo(0, 0);
+    if (p[0] === 'c' && p[1]) renderCategory(p[1]);
+    else if (p[0] === 'e' && p[1]) renderEntry(p[1]);
+    else renderHome();
+    foot.innerHTML = '最后一次更新：' + esc(SITE.updated) + ' · 内容由对话整理，仅供查看';
+  }
+
+  back.addEventListener('click', function(){
+    if (history.length > 1) history.back(); else location.hash = '#/';
+  });
+  document.getElementById('home').addEventListener('click', function(){ location.hash = '#/'; });
+  window.addEventListener('hashchange', function(){ query = ''; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
